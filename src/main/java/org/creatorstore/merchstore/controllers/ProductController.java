@@ -1,34 +1,42 @@
 package org.creatorstore.merchstore.controllers;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.creatorstore.merchstore.entities.Product;
+import org.creatorstore.merchstore.services.ProductService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/products")
+@RequiredArgsConstructor
 public class ProductController{
+
+    private final ProductService productService;
 
     @PostMapping
     public Product createProduct(@Valid @RequestBody Product product) {
-        return null;
+        return productService.createProduct(product);
     }
-     @PutMapping("/{id}")
-    public Product updateProduct(@PathVariable Long id, Product product){
-        return null;
+    @PutMapping("/{id}")
+    public Product updateProduct(
+            @PathVariable Long id,
+            @Valid @RequestBody Product product) {
+
+        return productService.updateProduct(id, product);
     }
      @GetMapping
     public List<Product> getProducts(){
-        return null;
+        return productService.getProducts();
     }
      @GetMapping("/{id}")
     public Product getProductById(@PathVariable Long id){
-        return null;
+        return productService.getProductById(id);
     }
     @DeleteMapping("/{id}")
     public void deleteProduct(@PathVariable Long id){
-
+      productService.deleteProduct(id);
     }
 
 

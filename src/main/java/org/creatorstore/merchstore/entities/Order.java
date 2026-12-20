@@ -1,6 +1,7 @@
 
 package org.creatorstore.merchstore.entities;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
@@ -36,13 +37,14 @@ public class Order {
     @DecimalMin(value = "0.0", inclusive = false,
             message = "Total amount must be greater than zero")
     @Column(name = "total_amount", nullable = false)
-    private BigDecimal totalAmount;
+    private BigDecimal totalPrice;
 
     @NotBlank(message = "Order status is required")
     @Column(nullable = false)
     private String status;
 
-    @OneToMany(mappedBy = "order")
+    @JsonManagedReference
+    @OneToMany(mappedBy = "order" , cascade = CascadeType.ALL)
     private List<OrderItems> orderItems;
 
     @Column(name = "orderDate", nullable = false)

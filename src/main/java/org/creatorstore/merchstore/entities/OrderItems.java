@@ -1,6 +1,7 @@
 
 package org.creatorstore.merchstore.entities;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
@@ -21,6 +22,7 @@ public class OrderItems {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @JsonBackReference
     @NotNull(message = "Order is required")
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "order_id", nullable = false)
@@ -38,7 +40,7 @@ public class OrderItems {
 
     @NotNull(message = "Price is required")
     @Column(name="price_at_purchase",nullable = false)
-    private BigDecimal price;
+    private BigDecimal priceAtPurchase;
 
 
 }
